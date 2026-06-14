@@ -1,0 +1,25 @@
+{
+  "name": "anomaly_detector3",
+  "version": "1.0.0",
+  "description": "Веб-сервис для визуализации и автоматизированного выявления аномалий в телеметрических данных вибрации.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sobaka2004/anomaly-detector.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sobaka2004/anomaly-detector/issues"
+  },
+  "homepage": "https://github.com/sobaka2004/anomaly-detector#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.3"
+  }
+}
