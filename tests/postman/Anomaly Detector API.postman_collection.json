@@ -1,0 +1,847 @@
+{
+  "info": {
+    "_postman_id": "c1b541d6-4f29-456e-a731-764fcc24a174",
+    "name": "Anomaly Detector API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53755718",
+    "_collection_link": "https://go.postman.co/collection/53755718-c1b541d6-4f29-456e-a731-764fcc24a174?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get history",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is not empty\", function () {\r",
+              "    pm.response.to.have.body;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is an array\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is application/json\", function () {\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 500 ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each history item contains required fields\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    jsonData.forEach(item => {\r",
+              "        pm.expect(item).to.have.property(\"id\");\r",
+              "        pm.expect(item).to.have.property(\"filename\");\r",
+              "        pm.expect(item).to.have.property(\"upload_time\");\r",
+              "        pm.expect(item).to.have.property(\"row_count\");\r",
+              "        pm.expect(item).to.have.property(\"anomaly_count\");\r",
+              "    });\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/history",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "history"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get online - iqr",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is not empty\", function () {\r",
+              "    pm.response.to.have.body;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is an object\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is application/json\", function () {\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 500 ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/online/point?method=iqr",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "online",
+            "point"
+          ],
+          "query": [
+            {
+              "key": "method",
+              "value": "iqr"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get online - unknown",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is not empty\", function () {\r",
+              "    pm.response.to.have.body;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is an object\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is application/json\", function () {\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 500 ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/online/point?method=iqr",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "online",
+            "point"
+          ],
+          "query": [
+            {
+              "key": "method",
+              "value": "iqr"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get online - threshold",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is not empty\", function () {\r",
+              "    pm.response.to.have.body;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is an object\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is application/json\", function () {\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 500 ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/online/point?method=threshold",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "online",
+            "point"
+          ],
+          "query": [
+            {
+              "key": "method",
+              "value": "threshold"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get online - z-score",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is not empty\", function () {\r",
+              "    pm.response.to.have.body;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is an object\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is application/json\", function () {\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 500 ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/online/point?method=zscore",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "online",
+            "point"
+          ],
+          "query": [
+            {
+              "key": "method",
+              "value": "zscore"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload normal file",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is not empty\", function () {\r",
+              "    pm.response.to.have.body;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 2000 ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is an object\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains required fields\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"upload_id\");\r",
+              "    pm.expect(jsonData).to.have.property(\"filename\");\r",
+              "    pm.expect(jsonData).to.have.property(\"upload_time\");\r",
+              "    pm.expect(jsonData).to.have.property(\"row_count\");\r",
+              "    pm.expect(jsonData).to.have.property(\"anomaly_count\");\r",
+              "    pm.expect(jsonData).to.have.property(\"time_col\");\r",
+              "    pm.expect(jsonData).to.have.property(\"value_col\");\r",
+              "    pm.expect(jsonData).to.have.property(\"method\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Field types are correct\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.upload_id).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.filename).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.upload_time).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.row_count).to.be.a(\"number\");\r",
+              "    pm.expect(jsonData.anomaly_count).to.be.a(\"number\");\r",
+              "    pm.expect(jsonData.time_col).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.value_col).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.method).to.be.a(\"string\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Filename is valid_normal.csv\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.filename).to.eql(\"valid_normal.csv\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Method is iqr\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.method).to.eql(\"iqr\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Row count is greater than 0\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.row_count).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Anomaly count is not negative\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.anomaly_count).to.be.at.least(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Save upload_id to environment\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.environment.set(\"uploadId\", jsonData.upload_id);\r",
+              "    pm.expect(jsonData.upload_id).to.not.be.empty;\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "71f7f574-da2f-41bb-a9b9-a9eee7abe2b5",
+              "src": "/C:/Users/alexey/Desktop/anomaly_detector3/tests/test-data/valid_normal.csv"
+            },
+            {
+              "key": "method",
+              "value": "iqr",
+              "type": "text",
+              "uuid": "57b58d73-e43d-4552-84ed-ae0ae5bb1903"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload file with anomalyes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is not empty\", function () {\r",
+              "    pm.response.to.have.body;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 2000 ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is an object\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains required fields\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"upload_id\");\r",
+              "    pm.expect(jsonData).to.have.property(\"filename\");\r",
+              "    pm.expect(jsonData).to.have.property(\"upload_time\");\r",
+              "    pm.expect(jsonData).to.have.property(\"row_count\");\r",
+              "    pm.expect(jsonData).to.have.property(\"anomaly_count\");\r",
+              "    pm.expect(jsonData).to.have.property(\"time_col\");\r",
+              "    pm.expect(jsonData).to.have.property(\"value_col\");\r",
+              "    pm.expect(jsonData).to.have.property(\"method\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Field types are correct\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.upload_id).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.filename).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.upload_time).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.row_count).to.be.a(\"number\");\r",
+              "    pm.expect(jsonData.anomaly_count).to.be.a(\"number\");\r",
+              "    pm.expect(jsonData.time_col).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.value_col).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.method).to.be.a(\"string\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Filename is valid_normal.csv\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.filename).to.eql(\"valid_normal.csv\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Method is iqr\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.method).to.eql(\"iqr\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Row count is greater than 0\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.row_count).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Anomaly count is not negative\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.anomaly_count).to.be.at.least(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Save upload_id to environment\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.environment.set(\"uploadId\", jsonData.upload_id);\r",
+              "    pm.expect(jsonData.upload_id).to.not.be.empty;\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/upload?file=tests/test-data/valid_normal.csv&method=iqr",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "upload"
+          ],
+          "query": [
+            {
+              "key": "file",
+              "value": "tests/test-data/valid_normal.csv",
+              "type": "text"
+            },
+            {
+              "key": "method",
+              "value": "iqr",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload normal file with avava method",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is not empty\", function () {\r",
+              "    pm.response.to.have.body;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 2000 ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is an object\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Unknown method falls back to iqr\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.method).to.eql(\"iqr\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "81f37f03-ee42-4065-9430-9124c405296f",
+              "src": "/C:/Users/alexey/Desktop/anomaly_detector3/tests/test-data/valid_normal.csv"
+            },
+            {
+              "key": "method",
+              "value": "avavavava",
+              "type": "text",
+              "uuid": "401a779b-f1e4-4a41-b966-f193c91287fc"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload invalid one column file",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "71f7f574-da2f-41bb-a9b9-a9eee7abe2b5",
+              "src": "/C:/Users/alexey/Desktop/anomaly_detector3/tests/test-data/valid_normal.csv"
+            },
+            {
+              "key": "method",
+              "value": "iqr",
+              "type": "text",
+              "uuid": "57b58d73-e43d-4552-84ed-ae0ae5bb1903"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload empty file",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Responce is json\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains error field\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"error\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Error message is not empty\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.error).to.be.a(\"string\").and.not.empty;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "71f7f574-da2f-41bb-a9b9-a9eee7abe2b5",
+              "src": "/C:/Users/alexey/Desktop/anomaly_detector3/tests/test-data/invalid_empty.csv"
+            },
+            {
+              "key": "method",
+              "value": "iqr",
+              "type": "text",
+              "uuid": "57b58d73-e43d-4552-84ed-ae0ae5bb1903"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload invalis file negative values",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400)\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Responce is json\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains error field\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"error\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Error message is not empty\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.error).to.be.a(\"string\").and.not.empty;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "71f7f574-da2f-41bb-a9b9-a9eee7abe2b5",
+              "src": "/C:/Users/alexey/Desktop/anomaly_detector3/tests/test-data/invalid_bad_values.csv"
+            },
+            {
+              "key": "method",
+              "value": "iqr",
+              "type": "text",
+              "uuid": "57b58d73-e43d-4552-84ed-ae0ae5bb1903"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload not csv file",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Check if the response status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Responce is json\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains error field\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"error\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Error message is not empty\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.error).to.be.a(\"string\").and.not.empty;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "fea87c28-059f-4b61-839c-9f5e4cf7e632",
+              "src": "/C:/Users/alexey/Desktop/anomaly_detector3/tests/test-data/invalid_not_csv.txt"
+            },
+            {
+              "key": "method",
+              "value": "iqr",
+              "type": "text",
+              "uuid": "a6ff7fde-2e07-4094-852a-109596b67164"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get data by upload id",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}
