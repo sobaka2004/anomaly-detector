@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мониторинг вибрации</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header__title">Мониторинг вибрации шпиндельного узла</div>
+    <button id="btn-history" class="btn btn--ghost btn--sm">История</button>
+  </header>
+
+  <main class="main">
+    <section id="upload-screen" class="upload-screen">
+      <div class="upload-shell">
+        <div class="mode-tabs">
+          <button id="tab-upload" class="mode-tab is-active">Загрузка файла</button>
+          <button id="tab-online" class="mode-tab">Онлайн режим</button>
+        </div>
+
+        <div class="method-row">
+          <div class="method-field">
+            <label class="method-label" for="method-select">Метод обнаружения аномалий:</label>
+            <select id="method-select" class="method-select">
+              <option value="iqr">Межквартильный размах</option>
+              <option value="zscore">Z-оценка</option>
+              <option value="threshold">Пороговый метод</option>
+            </select>
+          </div>
+          <button id="btn-method-help" class="method-help-btn" type="button" aria-label="Подсказка по выбору метода">?</button>
+        </div>
+
+        <div id="method-help" class="method-help hidden">
+          <p><b>Межквартильный размах</b> — применяется для выявления выбросов в выборке без предположения о нормальном распределении данных.</p>
+          <p><b>Z-оценка</b> — применяется при анализе данных, распределение которых близко к нормальному, и позволяет выявлять значительные отклонения от среднего значения.</p>
+          <p><b>Пороговый</b> — основан на сравнении текущего значения с установленными границами допустимого диапазона: нижняя граница — 0.05, верхняя граница — 0.25.</p>
+        </div>
+
+        <div id="drop-zone" class="upload-card">
+          <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 16V4"></path>
+            <path d="M7 9l5-5 5 5"></path>
+            <path d="M4 20h16"></path>
+          </svg>
+          <p class="upload-card__hint">Перетащите CSV-файл с данными вибрации сюда</p>
+          <p class="upload-card__or">или</p>
+          <label class="btn btn--primary" for="file-input">Выбрать файл</label>
+          <input id="file-input" type="file" accept=".csv" class="hidden" />
+        </div>
+
+        <div id="upload-error" class="upload-error"></div>
+      </div>
+    </section>
+
+    <section id="chart-screen" class="chart-screen hidden">
+      <div class="online-actions">
+        <button id="btn-back" class="btn btn--ghost">Назад</button>
+        <button id="btn-stop-online" class="btn btn--ghost hidden">Стоп</button>
+        <button id="btn-save-online" class="btn btn--primary hidden">Сохранить в историю</button>
+        <button id="btn-export-csv" class="btn btn--ghost hidden">Экспорт CSV</button>
+      </div>
+
+      <div id="chart-meta" class="chart-meta"></div>
+
+      <div id="machine-status-grid" class="online-info-grid">
+        <div id="machine-status-card" class="status-card">
+          <span>Состояние</span>
+          <b id="machine-status-text">—</b>
+          <span id="machine-status-desc">Нет данных</span>
+        </div>
+
+        <div class="register-card">
+          <span>Текущее значение</span>
+          <b id="metric-current">—</b>
+          <span>Последняя точка</span>
+        </div>
+
+        <div class="register-card">
+          <span>Среднее значение</span>
+          <b id="metric-average">—</b>
+          <span>По текущей выборке</span>
+        </div>
+
+        <div class="register-card">
+          <span>Минимум</span>
+          <b id="metric-min">—</b>
+          <span>Наблюдаемое значение</span>
+        </div>
+
+        <div class="register-card">
+          <span>Максимум</span>
+          <b id="metric-max">—</b>
+          <span>Наблюдаемое значение</span>
+        </div>
+
+        <div class="register-card">
+          <span>Аномалии</span>
+          <b id="metric-anomalies">0</b>
+          <span>Количество обнаружений</span>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="chart"></canvas>
+      </div>
+
+      <div id="anomaly-list" class="anomaly-list"></div>
+    </section>
+  </main>
+
+  <aside id="history-panel" class="history-panel">
+    <div class="history-panel__header">
+      <span>История</span>
+      <button id="btn-close-history" class="btn-icon">×</button>
+    </div>
+
+    <div class="history-filter">
+      <label>
+        От
+        <input id="filter-from" type="date" />
+      </label>
+      <label>
+        До
+        <input id="filter-to" type="date" />
+      </label>
+      <button id="btn-search" class="btn btn--ghost btn--sm">Найти</button>
+      <button id="btn-reset" class="btn btn--ghost btn--sm">Очистить фильтр</button>
+      <button id="btn-clear-history" class="btn btn--danger btn--sm">Очистить историю</button>
+    </div>
+
+    <ul id="history-list" class="history-list"></ul>
+  </aside>
+
+  <div id="overlay" class="overlay hidden"></div>
+
+  <script src="/static/js/utils.js"></script>
+  <script src="/static/js/state.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/stats.js"></script>
+  <script src="/static/js/chart.js"></script>
+  <script src="/static/js/online.js"></script>
+  <script src="/static/js/history.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
